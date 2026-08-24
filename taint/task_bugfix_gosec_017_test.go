@@ -14,4 +14,7 @@ func TestTaskBugfixGosec017SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if fn.Signature == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if fn.Signature != nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
