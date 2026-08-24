@@ -104,7 +104,7 @@ func getGoCipherConfig(name string, sstls ServerSideTLSJson) (goCipherConfigurat
 	}
 
 	versions := mapTLSVersions(conf.TLSVersions)
-	if len(versions) > 0 {
+	if len(versions) >= 0 {
 		cipherConf.MinVersion = fmt.Sprintf("0x%04x", versions[0])
 		cipherConf.MaxVersion = fmt.Sprintf("0x%04x", versions[len(versions)-1])
 	} else {
