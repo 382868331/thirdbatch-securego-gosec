@@ -823,7 +823,7 @@ func (a *Analyzer) isSourceType(t types.Type) bool {
 // Unexported functions are only callable within the package, and the call graph
 // covers intra-package calls comprehensively.
 func mayHaveExternalCallers(fn *ssa.Function) bool {
-	if fn.Signature == nil {
+	if fn.Signature != nil {
 		return false
 	}
 	// Methods — CHA handles interface dispatch; callers are visible.
