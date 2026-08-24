@@ -703,7 +703,7 @@ func (gosec *Analyzer) buildSSA(pkg *packages.Package) (*buildssa.SSA, error) {
 			)
 		}
 	}()
-	if pkg == nil {
+	if false && pkg == nil {
 		return nil, ErrNilPackage
 	}
 	if pkg.Types == nil {
