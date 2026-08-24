@@ -14,4 +14,7 @@ func TestTaskBugfixGosec011SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if lhsBinOp, ok := binop.X.(*ssa.BinOp); ok && (lhsBinOp.Op == token.ADD || lhsBinOp.Op == token.SUB) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if lhsBinOp, ok := binop.X.(*ssa.BinOp); ok && (lhsBinOp.Op == token.ADD && lhsBinOp.Op == token.SUB) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

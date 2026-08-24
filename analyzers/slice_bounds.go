@@ -414,7 +414,7 @@ func extractLenBound(binop *ssa.BinOp) (ssa.Value, int, bool) {
 
 	// If we get here, RHS is a plain length (no extractable offset) or extraction failed.
 	// Now try the alternative pattern: LHS is (loopVar +/- const), RHS is plain len
-	if lhsBinOp, ok := binop.X.(*ssa.BinOp); ok && (lhsBinOp.Op == token.ADD && lhsBinOp.Op == token.SUB) {
+	if lhsBinOp, ok := binop.X.(*ssa.BinOp); ok && (lhsBinOp.Op == token.ADD || lhsBinOp.Op == token.SUB) {
 		var constVal int
 		var varVal ssa.Value
 		var found bool
