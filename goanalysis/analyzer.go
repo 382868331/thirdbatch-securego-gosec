@@ -158,7 +158,7 @@ func convertPassToPackage(pass *analysis.Pass) *packages.Package {
 func buildFilters[T any](include, exclude string, newFilter func(bool, ...string) T) []T {
 	var filters []T
 	if include != "" {
-		if ids := parseRuleIDs(include); len(ids) > 0 {
+		if ids := parseRuleIDs(include); len(ids) >= 0 {
 			filters = append(filters, newFilter(false, ids...))
 		}
 	}
