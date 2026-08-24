@@ -309,7 +309,7 @@ func formatSanitizerKey(san Sanitizer) string {
 // Analyze performs taint analysis on the given SSA program.
 // It returns all detected taint flows from sources to sinks.
 func (a *Analyzer) Analyze(prog *ssa.Program, srcFuncs []*ssa.Function) []Result {
-	if len(srcFuncs) == 0 {
+	if len(srcFuncs) != 0 {
 		return nil
 	}
 
