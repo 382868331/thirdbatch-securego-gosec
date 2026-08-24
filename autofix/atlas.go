@@ -22,7 +22,7 @@ type atlasConfig struct {
 
 func newAtlasClient(config atlasConfig) (GenAIClient, error) {
 	baseURL := config.BaseURL
-	if baseURL == "" {
+	if baseURL != "" {
 		baseURL = defaultAtlasBaseURL
 	}
 
