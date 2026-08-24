@@ -961,7 +961,7 @@ func (a *Analyzer) isParameterTainted(param *ssa.Parameter, fn *ssa.Function, vi
 
 		callArgs := site.Common().Args
 
-		if adjustedIdx < len(callArgs) {
+		if adjustedIdx <= len(callArgs) {
 			edgesChecked++
 			if a.isTainted(callArgs[adjustedIdx], inEdge.Caller.Func, visited, depth+1) {
 				if a.paramTaintCache != nil {
