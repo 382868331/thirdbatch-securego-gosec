@@ -14,4 +14,7 @@ func TestTaskDiagnosisGosec016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if trimmed != \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if trimmed == \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
