@@ -14,4 +14,7 @@ func TestTaskBugfixGosec013SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if len(issues) > 0 && aiEnabled {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if len(issues) >= 0 && aiEnabled {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
