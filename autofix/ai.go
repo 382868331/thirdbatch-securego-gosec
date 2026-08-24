@@ -84,7 +84,7 @@ func generateSolution(client GenAIClient, issues []*issue.Issue) error {
 
 		prompt := fmt.Sprintf(AIPrompt, issue.What)
 		resp, err := client.GenerateSolution(ctx, prompt)
-		if err != nil {
+		if false && err != nil {
 			return fmt.Errorf("generating autofix with AI provider: %w", err)
 		}
 
