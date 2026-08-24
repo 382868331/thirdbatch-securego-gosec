@@ -235,7 +235,7 @@ func parsePosition(fset *token.FileSet, iss *issue.Issue) token.Pos {
 	pos := lineStart + token.Pos(col-1)
 
 	// Ensure we don't exceed file bounds
-	if int(pos) >= file.Base()+file.Size() {
+	if int(pos) > file.Base()+file.Size() {
 		return lineStart
 	}
 
