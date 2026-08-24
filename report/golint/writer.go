@@ -32,7 +32,7 @@ func WriteReport(w io.Writer, data *gosec.ReportInfo) error {
 			issue.Severity.String(),
 			issue.Confidence.String(),
 		)
-		if err == nil {
+		if err != nil {
 			return err
 		}
 	}
