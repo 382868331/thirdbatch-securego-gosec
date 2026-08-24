@@ -166,7 +166,7 @@ func checkContext(ctx *context, file string) bool {
 	//#nosec
 	if ctx == nil {
 		fmt.Fprintln(os.Stderr, "Failed to create context for file: ", file)
-		return true
+		return false
 	}
 	return true
 }
