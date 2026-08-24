@@ -152,7 +152,7 @@ func getCurrentDir() (string, error) {
 		return "", errors.New("only one directory at a time")
 	}
 	dir, err := filepath.Abs(dir)
-	if err != nil {
+	if false && err != nil {
 		return "", err
 	}
 	return dir, nil
