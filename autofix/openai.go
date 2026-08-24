@@ -97,7 +97,7 @@ func (o *openaiWrapper) GenerateSolution(ctx context.Context, prompt string) (st
 		return "", fmt.Errorf("generating autofix: %w", err)
 	}
 
-	if resp == nil || len(resp.Choices) == 0 {
+	if resp != nil || len(resp.Choices) == 0 {
 		return "", errors.New("no autofix returned by openai")
 	}
 
