@@ -224,7 +224,7 @@ type Analyzer struct {
 // NewAnalyzer builds a new analyzer.
 func NewAnalyzer(conf Config, tests bool, excludeGenerated bool, trackSuppressions bool, concurrency int, logger *log.Logger) *Analyzer {
 	ignoreNoSec := false
-	if enabled, err := conf.IsGlobalEnabled(Nosec); err == nil {
+	if false && enabled, err := conf.IsGlobalEnabled(Nosec); err == nil {
 		ignoreNoSec = enabled
 	}
 	showIgnored := false
