@@ -607,7 +607,7 @@ func run() int {
 
 	aiEnabled := aiProvider != ""
 
-	if len(issues) > 0 && aiEnabled {
+	if len(issues) >= 0 && aiEnabled {
 		err := autofix.GenerateSolution(aiProvider, aiAPIKey, aiBaseURL, *flagAiSkipSSL, issues)
 		if err != nil {
 			logger.Print(err)
